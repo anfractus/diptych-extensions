@@ -1,4 +1,165 @@
 {
   "schema": 1,
-  "extensions": []
+  "extensions": [
+    {
+      "id": "anfractus.deepseek",
+      "name": "DeepSeek",
+      "publisher": "Anfractus",
+      "verified": true,
+      "description": "DeepSeek's models, V4.1 Flash and V4 Pro, with thinking and pictures. Pay as you go with an API key; every reply shows what it cost.",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "mark": "D",
+      "billing": "api",
+      "auth": "apiKey",
+      "homepage": "https://github.com/Anfractus/diptych/tree/1001659e0448bf537c0465feb964f1b5913dd534/extensions/deepseek",
+      "protocol": 1,
+      "files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.deepseek-1.0.0/LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "size": 34523
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.txt",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.deepseek-1.0.0/THIRD_PARTY_NOTICES.txt",
+          "sha256": "a58d88f073f0be8a76ba9b07ce7104d8a0de20973da2f8030e6ef572c641eaeb",
+          "size": 13049
+        },
+        {
+          "path": "extension.json",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.deepseek-1.0.0/extension.json",
+          "sha256": "0bebfa81eb312364007ccf5219d64caa623bae1cd59848f07c23cc7cd9e49b9f",
+          "size": 534
+        },
+        {
+          "path": "main.mjs",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.deepseek-1.0.0/main.mjs",
+          "sha256": "5f02a7ce55a96c617d1d8b173147f2f68df55a145d96bba4f2d31bdde0b9919d",
+          "size": 882714
+        }
+      ]
+    },
+    {
+      "id": "anfractus.chatgpt",
+      "name": "ChatGPT",
+      "publisher": "Anfractus",
+      "verified": true,
+      "description": "Chat on the ChatGPT Plus or Pro plan you already pay for: sign in with your ChatGPT account, no API key needed. Requests go from your computer straight to OpenAI.",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "mark": "G",
+      "billing": "plan",
+      "auth": "signin",
+      "homepage": "https://github.com/Anfractus/diptych/tree/1001659e0448bf537c0465feb964f1b5913dd534/extensions/chatgpt",
+      "protocol": 1,
+      "files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.chatgpt-1.0.0/LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "size": 34523
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.txt",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.chatgpt-1.0.0/THIRD_PARTY_NOTICES.txt",
+          "sha256": "468abeae065f9aca446a7fee283c4b93eb94fe11ff00d4ccb96ecffd5db58e03",
+          "size": 14292
+        },
+        {
+          "path": "extension.json",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.chatgpt-1.0.0/extension.json",
+          "sha256": "b4780fbe7a36d046f992a3f90310584b1f83b7c8416c6359610a5b4970061fac",
+          "size": 571
+        },
+        {
+          "path": "main.mjs",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.chatgpt-1.0.0/main.mjs",
+          "sha256": "614d88ccbfb375d1a1f34b836045aeaa3de72b659fa44a50449c417324907937",
+          "size": 926586
+        }
+      ]
+    },
+    {
+      "id": "anfractus.openai",
+      "name": "OpenAI",
+      "publisher": "Anfractus",
+      "verified": true,
+      "description": "OpenAI's GPT models with an API key, pay as you go. New models show up as soon as your account can use them.",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "mark": "O",
+      "billing": "api",
+      "auth": "apiKey",
+      "homepage": "https://github.com/Anfractus/diptych/tree/1001659e0448bf537c0465feb964f1b5913dd534/extensions/openai",
+      "protocol": 1,
+      "files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.openai-1.0.0/LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "size": 34523
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.txt",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.openai-1.0.0/THIRD_PARTY_NOTICES.txt",
+          "sha256": "b668c502678bf1c624cb88835f21667286f2b10a6ce1f0ba9c16beb9797cd97c",
+          "size": 13047
+        },
+        {
+          "path": "extension.json",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.openai-1.0.0/extension.json",
+          "sha256": "b1d3a31cecb84df8f60a5628ae86574ef5e18f1276166dd361e466dc262ef702",
+          "size": 503
+        },
+        {
+          "path": "main.mjs",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.openai-1.0.0/main.mjs",
+          "sha256": "6cd1f9c9031b3de539aa6fcef6200972f21cbfb8fdf7e432f26a459a0e318136",
+          "size": 882038
+        }
+      ]
+    },
+    {
+      "id": "anfractus.claude",
+      "name": "Claude",
+      "publisher": "Anfractus",
+      "verified": true,
+      "description": "Claude Opus, Sonnet, Haiku and Fable with an API key from the Claude Console. Pay as you go, with prompt caching; every reply shows what it cost.",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "mark": "C",
+      "billing": "api",
+      "auth": "apiKey",
+      "homepage": "https://github.com/Anfractus/diptych/tree/1001659e0448bf537c0465feb964f1b5913dd534/extensions/claude",
+      "protocol": 1,
+      "files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.claude-1.0.0/LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "size": 34523
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.txt",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.claude-1.0.0/THIRD_PARTY_NOTICES.txt",
+          "sha256": "fa28174841dd144c8f1118fb79445c77ae985323117f417d1e00dbb57034b2da",
+          "size": 29958
+        },
+        {
+          "path": "extension.json",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.claude-1.0.0/extension.json",
+          "sha256": "3d3601ba1054743e135f83d178c725b492ac9fe5886f66693a5f1d5403a60b5a",
+          "size": 544
+        },
+        {
+          "path": "main.mjs",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.claude-1.0.0/main.mjs",
+          "sha256": "6eaff3d4f76f345c586cdcb24c319463554cb2886a3100d3502fd73671901632",
+          "size": 1566537
+        }
+      ]
+    }
+  ]
 }
