@@ -240,6 +240,86 @@
           "size": 15227
         }
       ]
+    },
+    {
+      "id": "anfractus.llamacpp",
+      "name": "llama.cpp",
+      "publisher": "Anfractus",
+      "verified": true,
+      "description": "Run chat models through your local llama.cpp server. Use models you already have, including vision and reasoning models when supported.",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "mark": "P",
+      "billing": "local",
+      "auth": "none",
+      "homepage": "https://github.com/Anfractus/diptych/tree/b7f1b26ecc9f265db6633ffd649e0554a032949b/extensions/llamacpp",
+      "protocol": 1,
+      "files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.llamacpp-1.0.0/LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "size": 34523
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.txt",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.llamacpp-1.0.0/THIRD_PARTY_NOTICES.txt",
+          "sha256": "a09aa5cfc96b45459540068d7049c15948aa94b6740a63cdad7827f8aead303c",
+          "size": 58
+        },
+        {
+          "path": "extension.json",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.llamacpp-1.0.0/extension.json",
+          "sha256": "af30f5dd6a803170f41b353f17ec910998510b35ec612db663937c365e7ecd53",
+          "size": 698
+        },
+        {
+          "path": "main.mjs",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.llamacpp-1.0.0/main.mjs",
+          "sha256": "5c0189c536246fcc5762e9ce910dfac6e116077f40c963fb9e950de143aa5dee",
+          "size": 18028
+        }
+      ]
+    },
+    {
+      "id": "anfractus.lmstudio",
+      "name": "LM Studio",
+      "publisher": "Anfractus",
+      "verified": true,
+      "description": "Chat with models served by LM Studio on this computer. Use its available local models with streaming, pictures and reasoning when supported.",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "mark": "S",
+      "billing": "local",
+      "auth": "none",
+      "homepage": "https://github.com/Anfractus/diptych/tree/b7f1b26ecc9f265db6633ffd649e0554a032949b/extensions/lmstudio",
+      "protocol": 1,
+      "files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.lmstudio-1.0.0/LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "size": 34523
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.txt",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.lmstudio-1.0.0/THIRD_PARTY_NOTICES.txt",
+          "sha256": "ad0b7e892c1cc768b9f725d2a3d67b894ecc2b3604da564eb274cfaf97adb9e0",
+          "size": 58
+        },
+        {
+          "path": "extension.json",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.lmstudio-1.0.0/extension.json",
+          "sha256": "95f807df4bb233cb4cfaf2706d492a26738529c9cf66c950e2a1596bc63ab715",
+          "size": 703
+        },
+        {
+          "path": "main.mjs",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.lmstudio-1.0.0/main.mjs",
+          "sha256": "840f4a4a2af173cd8dc5472c94fda72d84b22083b78ff7fcc4d2158df9944275",
+          "size": 18056
+        }
+      ]
     }
   ]
 }
