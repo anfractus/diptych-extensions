@@ -1,0 +1,121 @@
+name: Publish
+
+# Builds extensions from the source in Anfractus/diptych and adds them to the
+# catalog. Each version's files go in a release of their own, named
+# <id>-<version>, with a build attestation; index.json lists them with their
+# SHA-256. Before index.json is saved, every file is downloaded and checked.
+on:
+  workflow_dispatch:
+    inputs:
+      extensions:
+        description: Folders in extensions/ to publish, separated by spaces
+        required: true
+        default: deepseek chatgpt openai claude
+      ref:
+        description: The branch, tag or commit of Anfractus/diptych to build
+        required: true
+        default: main
+
+permissions:
+  contents: read
+
+# One at a time, so two runs never write index.json at once.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      NAMES: ${{ inputs.extensions }}
+      REF: ${{ inputs.ref }}
+    steps:
+      - name: Check what was asked
+        run: |
+          if ! [[ "$NAMES" =~ ^[a-z0-9-]+( [a-z0-9-]+)*$ ]]; then
+            echo "Name folders in extensions/, separated by spaces."
+            exit 1
+          fi
+          if ! [[ "$REF" =~ ^[A-Za-z0-9._/-]{1,100}$ ]]; then
+            echo "That is not a branch, tag or commit."
+            exit 1
+          fi
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: Anfractus/diptych
+          ref: ${{ inputs.ref }}
+          path: diptych
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: diptych/package-lock.json
+      - name: Build the extensions
+        working-directory: diptych
+        run: |
+          npm ci --ignore-scripts
+          npx tsc -b
+          node scripts/build-extensions.mjs $NAMES
+      - name: Add them to index.json
+        run: |
+          sha=$(git -C diptych rev-parse HEAD)
+          for name in $NAMES; do
+            dist="diptych/extensions/$name/dist"
+            tag="$(node -p "require('./$dist/extension.json').id")-$(node -p "require('./$dist/extension.json').version")"
+            node scripts/publish.mjs "$dist" --diptych diptych --verified \
+              --base "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$tag/" \
+              --source "https://github.com/Anfractus/diptych/tree/$sha/extensions/$name"
+          done
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: diptych/extensions/*/dist/*
+      - name: Put each version's files in a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(git -C diptych rev-parse HEAD)
+          run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          for name in $NAMES; do
+            dist="diptych/extensions/$name/dist"
+            id=$(node -p "require('./$dist/extension.json').id")
+            label=$(node -p "require('./$dist/extension.json').name")
+            version=$(node -p "require('./$dist/extension.json').version")
+            {
+              echo "$label $version, built from [Anfractus/diptych@${sha:0:7}](https://github.com/Anfractus/diptych/tree/$sha/extensions/$name) by [this run]($run)."
+              echo
+              echo "Add it in Diptych: open Extensions, or type \`/extensions add $name\`."
+              echo
+              echo '```'
+              (cd "$dist" && sha256sum -- *)
+              echo '```'
+            } > notes.md
+            gh release create "$id-$version" "$dist"/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "$label $version" \
+              --notes-file notes.md \
+              --latest=false
+          done
+      - name: Check the catalog, downloading every file
+        run: node scripts/check.mjs --diptych diptych
+      - name: Save index.json
+        env:
+          ACTOR: ${{ github.actor }}
+          ACTOR_ID: ${{ github.actor_id }}
+        run: |
+          added=""
+          for name in $NAMES; do
+            dist="diptych/extensions/$name/dist"
+            added="$added, $(node -p "require('./$dist/extension.json').name") $(node -p "require('./$dist/extension.json').version")"
+          done
+          git config user.name "$ACTOR"
+          git config user.email "$ACTOR_ID+$ACTOR@users.noreply.github.com"
+          git add index.json
+          git commit -m "Publish ${added#, }"
+          git push
