@@ -200,6 +200,46 @@
           "size": 21806
         }
       ]
+    },
+    {
+      "id": "anfractus.gemini",
+      "name": "Gemini",
+      "publisher": "Anfractus",
+      "verified": true,
+      "description": "Google Gemini models with an API key from Google AI Studio. Chat with text and pictures, stream replies and thinking summaries, and see token usage.",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "mark": "M",
+      "billing": "api",
+      "auth": "apiKey",
+      "homepage": "https://github.com/Anfractus/diptych/tree/bde6d41b354ca79a6037c9f5f416f28559421c62/extensions/gemini",
+      "protocol": 1,
+      "files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.gemini-1.0.0/LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "size": 34523
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.txt",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.gemini-1.0.0/THIRD_PARTY_NOTICES.txt",
+          "sha256": "9b95c22622c528d8984b0d14da7e86d9aeea2bbbdd6d4c8ee02c1507ded7d2ea",
+          "size": 55
+        },
+        {
+          "path": "extension.json",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.gemini-1.0.0/extension.json",
+          "sha256": "69afb3c71acf26ba36a6f2c1f566576e4cf7359619edd8117ce9bd8489d4d8ea",
+          "size": 540
+        },
+        {
+          "path": "main.mjs",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.gemini-1.0.0/main.mjs",
+          "sha256": "d21d6582f2e217ac9f84d9399348de2c089c614e1112d056ed0d6fb4cf293ef7",
+          "size": 15227
+        }
+      ]
     }
   ]
 }
