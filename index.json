@@ -160,6 +160,46 @@
           "size": 1566537
         }
       ]
+    },
+    {
+      "id": "anfractus.ollama",
+      "name": "Ollama",
+      "publisher": "Anfractus",
+      "verified": true,
+      "description": "Open models that run on your own computer, through Ollama: Qwen, Gemma, DeepSeek R1, Ministral, gpt-oss and Llama. Download them here; your chats never leave your computer, and there is nothing to pay.",
+      "version": "1.0.0",
+      "license": "AGPL-3.0-only",
+      "mark": "L",
+      "billing": "local",
+      "auth": "none",
+      "homepage": "https://github.com/Anfractus/diptych/tree/48f4f283550be746af6612b6dd13703d639178f4/extensions/ollama",
+      "protocol": 1,
+      "files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.ollama-1.0.0/LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "size": 34523
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.txt",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.ollama-1.0.0/THIRD_PARTY_NOTICES.txt",
+          "sha256": "f2734eeb0071afc24cf26c4b8c9446043dbafd4e2bcbbea40570db4ee663b8b0",
+          "size": 55
+        },
+        {
+          "path": "extension.json",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.ollama-1.0.0/extension.json",
+          "sha256": "cf0859aae1d2e7ed344af100686fc2066f6f7030f8cfc7df5047f405f7edd04a",
+          "size": 568
+        },
+        {
+          "path": "main.mjs",
+          "url": "https://github.com/anfractus/diptych-extensions/releases/download/anfractus.ollama-1.0.0/main.mjs",
+          "sha256": "a09c2a6550924eb89dd8042d29382d132b3ec95de152176f6218ea25703a3347",
+          "size": 21806
+        }
+      ]
     }
   ]
 }
